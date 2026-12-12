@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bread" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="swShadow"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="300" height="200" rx="16" fill="#0f172a"/>
+  <!-- Plate -->
+  <ellipse cx="150" cy="155" rx="115" ry="22" fill="#1e293b" filter="url(#swShadow)"/>
+  <ellipse cx="150" cy="152" rx="105" ry="18" fill="#334155"/>
+  <!-- Bottom slice -->
+  <polygon points="60,135 150,155 240,115 150,95" fill="url(#bread)" filter="url(#swShadow)"/>
+  <!-- Lettuce layer -->
+  <polygon points="58,130 152,148 242,110 148,93" fill="#22c55e"/>
+  <!-- Tomato & Cucumber -->
+  <polygon points="62,125 150,143 238,107 150,90" fill="#ef4444"/>
+  <!-- Cheese melt slice hanging -->
+  <path d="M80,123 Q100,138 120,128 Q140,138 160,125 Q200,130 220,112" fill="#fbbf24"/>
+  <!-- Top slice (Grilled lines) -->
+  <polygon points="60,115 150,135 240,95 150,75" fill="url(#bread)" filter="url(#swShadow)"/>
+  <!-- Grill marks -->
+  <line x1="90" y1="102" x2="120" y2="82" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="120" y1="110" x2="150" y2="90" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="150" y1="118" x2="180" y2="98" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="180" y1="124" x2="210" y2="105" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  <!-- Toothpick olive flag -->
+  <line x1="150" y1="85" x2="150" y2="40" stroke="#f8fafc" stroke-width="2"/>
+  <circle cx="150" cy="45" r="7" fill="#15803d"/>
+  <circle cx="150" cy="45" r="2.5" fill="#ef4444"/>
+</svg>

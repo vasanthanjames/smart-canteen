@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="eggPuffGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+    <filter id="epShadow"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="300" height="200" rx="16" fill="#0f172a"/>
+  <!-- Plate -->
+  <ellipse cx="150" cy="155" rx="110" ry="20" fill="#1e293b" filter="url(#epShadow)"/>
+  <ellipse cx="150" cy="152" rx="100" ry="16" fill="#334155"/>
+  <!-- Puff Shape -->
+  <path d="M65,138 C60,95 110,85 150,85 C190,85 240,95 235,138 C195,150 105,150 65,138 Z" fill="url(#eggPuffGold)" filter="url(#epShadow)"/>
+  <!-- Golden Egg slice visible in center incision -->
+  <ellipse cx="150" cy="115" rx="30" ry="16" fill="#f8fafc"/>
+  <ellipse cx="150" cy="115" rx="18" ry="10" fill="#eab308"/>
+  <path d="M75,130 Q150,110 225,130" stroke="#78350f" stroke-width="2" fill="none"/>
+  <!-- Pepper & Masala flakes -->
+  <circle cx="145" cy="113" r="1.5" fill="#451a03"/>
+  <circle cx="155" cy="116" r="1.5" fill="#451a03"/>
+  <circle cx="150" cy="119" r="1.5" fill="#dc2626"/>
+</svg>

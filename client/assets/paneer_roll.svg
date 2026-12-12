@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="rotiWrap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="prShadow"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="300" height="200" rx="16" fill="#0f172a"/>
+  <!-- Plate -->
+  <ellipse cx="150" cy="155" rx="115" ry="22" fill="#1e293b" filter="url(#prShadow)"/>
+  <ellipse cx="150" cy="152" rx="105" ry="18" fill="#334155"/>
+  <!-- Roll Wrap Body -->
+  <path d="M70,120 C100,105 180,85 220,100 C235,115 220,135 180,145 C130,155 80,145 70,120 Z" fill="url(#rotiWrap)" filter="url(#prShadow)"/>
+  <!-- Paper wrap on bottom half -->
+  <path d="M65,122 C95,108 135,105 160,115 L145,148 C120,153 75,145 65,122 Z" fill="#f8fafc"/>
+  <line x1="110" y1="112" x2="100" y2="148" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Spiced paneer cubes & veggies peeking out top -->
+  <rect x="180" y="98" width="16" height="14" rx="2" fill="#f8fafc" stroke="#ea580c" stroke-width="2"/>
+  <rect x="195" y="105" width="14" height="12" rx="2" fill="#f8fafc" stroke="#ea580c" stroke-width="2"/>
+  <circle cx="188" cy="118" r="4" fill="#22c55e"/>
+  <circle cx="210" cy="112" r="3.5" fill="#ef4444"/>
+  <!-- Mint chutney drizzle -->
+  <path d="M175,105 Q190,115 205,102" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

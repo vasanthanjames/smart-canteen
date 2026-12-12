@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="teaLiquid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="teaShadow"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <rect width="300" height="200" rx="16" fill="#0f172a"/>
+  <!-- Saucer -->
+  <ellipse cx="140" cy="155" rx="65" ry="16" fill="#1e293b" filter="url(#teaShadow)"/>
+  <ellipse cx="140" cy="153" rx="55" ry="12" fill="#e2e8f0"/>
+  <!-- Cup Handle -->
+  <path d="M180,95 C205,95 205,135 175,135" stroke="#f1f5f9" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- Cup Body -->
+  <path d="M100,90 L115,145 C115,148 165,148 165,145 L180,90 Z" fill="#f8fafc" filter="url(#teaShadow)"/>
+  <ellipse cx="140" cy="90" rx="40" ry="14" fill="#e2e8f0"/>
+  <!-- Tea Surface -->
+  <ellipse cx="140" cy="90" rx="35" ry="11" fill="url(#teaLiquid)"/>
+  <ellipse cx="140" cy="90" rx="28" ry="7" fill="#d97706" opacity="0.4"/>
+  <!-- Steam Waves -->
+  <path d="M130,70 Q125,50 135,35 Q140,25 130,15" stroke="#f97316" stroke-width="2.5" fill="none" opacity="0.6" stroke-linecap="round"/>
+  <path d="M148,65 Q155,48 145,30 Q140,20 148,10" stroke="#f97316" stroke-width="2.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+  <!-- Mint leaf garnish -->
+  <path d="M155,88 Q165,82 170,88 Q165,94 155,88 Z" fill="#22c55e"/>
+</svg>

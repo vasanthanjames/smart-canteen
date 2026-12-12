@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: smart-canteen
+    runtime: node
+    plan: starter
+    buildCommand: ""
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DB_PATH
+        value: /var/data/canteen.db
+    disk:
+      name: smart-canteen-data
+      mountPath: /var/data
+      sizeGB: 1

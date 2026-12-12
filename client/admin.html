@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canteen Admin &amp; Cash Counter | Smart Canteen</title>
+  <meta name="description" content="Admin portal for Smart Canteen cash counter verification, order management, and inventory updates.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090d16">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/coffee.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ============================================================
+       ADMIN TOP HEADER
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="admin.html" class="brand">
+          <div class="brand-icon" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">🛡️</div>
+          <div>
+            <div class="brand-title">Smart <span>Canteen</span> <span class="admin-badge">Admin</span></div>
+            <div class="brand-sub">Counter Billing &amp; Kitchen Management</div>
+          </div>
+        </a>
+      </div>
+
+      <div style="font-size: 0.85rem; color: var(--text-muted); display: none; @media(min-width: 768px){display:block;}" id="liveClockDisplay">
+        <!-- Live Clock -->
+      </div>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm" title="Go to Student Ordering Portal">
+          🍽️ Student Portal
+        </a>
+
+        <div id="adminAuthNavContainer">
+          <!-- Populated by admin.js -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ADMIN MAIN CONTAINER
+       ============================================================ -->
+  <main class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
+
+    <!-- ============================================================
+         1. COUNTER CASHIER QUICK VERIFICATION (TOP PRIORITY)
+         ============================================================ -->
+    <section class="counter-quick-verify">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <div>
+          <h2 style="font-size: 1.35rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>💵</span> Canteen Counter Cashier &amp; Order Verification
+          </h2>
+          <p style="margin: 0; color: #cbd5e1; font-size: 0.875rem;">
+            When student arrives at the counter, enter Booking ID to verify cash payment &amp; release snacks.
+          </p>
+        </div>
+        <div style="font-size: 0.8rem; background: rgba(0,0,0,0.3); padding: 0.3rem 0.6rem; border-radius: var(--radius-sm); color: #fde047;">
+          ⚡ Fast Pickup Verification Mode
+        </div>
+      </div>
+
+      <form id="counterLookupForm" class="counter-input-row">
+        <input type="text" id="counterBookingIdInput" class="counter-input" placeholder="Enter Booking ID (e.g. SC-20261117-1001)" required>
+        <button type="submit" class="btn btn-primary btn-lg">
+          🔍 Lookup Booking
+        </button>
+      </form>
+
+      <!-- Counter Lookup Result Box -->
+      <div class="counter-result-card" id="counterResultCard">
+        <!-- Filled dynamically by admin.js -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. ANALYTICS & KPI METRIC CARDS
+         ============================================================ -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon orange">📋</div>
+        <div>
+          <div class="stat-val" id="kpiTotalOrders">0</div>
+          <div class="stat-lbl">Today's Bookings</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">💰</div>
+        <div>
+          <div class="stat-val" id="kpiTotalRevenue">₹0.00</div>
+          <div class="stat-lbl">Today's Paid Sales</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon amber">⏳</div>
+        <div>
+          <div class="stat-val" id="kpiPendingCash">₹0.00</div>
+          <div class="stat-lbl">Pending Payment (UPI / Cash)</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon blue">✅</div>
+        <div>
+          <div class="stat-val" id="kpiCompletedOrders">0</div>
+          <div class="stat-lbl">Orders Dispensed</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon purple" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">👥</div>
+        <div>
+          <div class="stat-val" id="kpiTotalStudents">0</div>
+          <div class="stat-lbl">Registered Students</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. ADMIN MANAGEMENT TABS
+         ============================================================ -->
+    <div class="tabs-nav" style="margin-bottom: 2rem;">
+      <button class="tab-btn active" data-admin-tab="ordersTab">
+        📋 Live Bookings &amp; Orders Queue
+      </button>
+      <button class="tab-btn" data-admin-tab="snacksTab">
+        🍔 Manage Snacks &amp; Stock
+      </button>
+      <button class="tab-btn" data-admin-tab="reportsTab">
+        📊 Daily Sales Reports
+      </button>
+      <button class="tab-btn" data-admin-tab="studentsTab" id="tabBtnStudents">
+        🎓 Registered Students (<span id="tabStudentCountBadge">0</span>)
+      </button>
+      <button class="tab-btn" data-admin-tab="adminProfileTab" id="tabBtnAdminProfile">
+        🛡️ Admin Profile
+      </button>
+    </div>
+
+    <!-- ============================================================
+         TAB 1: LIVE ORDERS & CASH MANAGEMENT
+         ============================================================ -->
+    <section id="ordersTab" class="admin-tab-pane">
+      <div class="controls-bar" style="margin-bottom: 1.5rem;">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="adminOrderSearchInput" class="search-input" placeholder="Search Booking ID, Student ID, or Name...">
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+          <select id="adminPaymentFilter" class="form-select" style="width: auto; padding: 0.55rem 0.9rem;">
+            <option value="all">Payment: All</option>
+            <option value="Pending">Payment: Pending Cash</option>
+            <option value="Paid">Payment: Paid</option>
+          </select>
+
+          <select id="adminStatusFilter" class="form-select" style="width: auto; padding: 0.55rem 0.9rem;">
+            <option value="all">Status: All</option>
+            <option value="Pending Payment">Status: Pending Payment</option>
+            <option value="Preparing">Status: Preparing</option>
+            <option value="Ready for Pickup">Status: Ready for Pickup</option>
+            <option value="Completed">Status: Completed</option>
+          </select>
+
+          <button class="btn btn-secondary btn-sm" id="refreshAdminOrdersBtn">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Student</th>
+              <th>Items &amp; Qty</th>
+              <th>Total Amount</th>
+              <th>Cash Payment Status</th>
+              <th>Order Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersTableBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: SNACK MENU MANAGEMENT
+         ============================================================ -->
+    <section id="snacksTab" class="admin-tab-pane" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div>
+          <h2>Manage Canteen Snacks Menu</h2>
+          <p>Add new snacks, update prices, manage stock inventory, and toggle availability.</p>
+        </div>
+        <button class="btn btn-primary" id="openAddSnackModalBtn">
+          ➕ Add New Snack
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Snack</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Available Stock</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminSnacksTableBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: DAILY SALES REPORTS & ANALYTICS
+         ============================================================ -->
+    <section id="reportsTab" class="admin-tab-pane" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div>
+          <h2>Daily Sales &amp; Inventory Report</h2>
+          <p>Detailed breakdown of canteen cash collections, item popularity, and low stock warnings.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="printReportBtn">
+          🖨️ Print Daily Summary
+        </button>
+      </div>
+
+      <!-- Report Card Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <!-- Top Snacks Card -->
+        <div style="background-color: var(--dark-surface); border: 1px solid var(--dark-border); border-radius: var(--radius-lg); padding: 1.5rem;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--primary);">
+            🔥 Top Selling Snacks
+          </h3>
+          <div id="topSnacksListContainer">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Low Stock Card -->
+        <div style="background-color: var(--dark-surface); border: 1px solid var(--dark-border); border-radius: var(--radius-lg); padding: 1.5rem;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--warning);">
+            ⚠️ Low Stock Alert (Needs Restock)
+          </h3>
+          <div id="lowStockListContainer">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Reset Demo Data Box -->
+      <div style="background-color: var(--dark-card); border: 1px solid var(--dark-border); border-radius: var(--radius-md); padding: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <strong>Reset Sample Demo Data</strong>
+          <p style="font-size: 0.825rem; margin: 0;">Restores the 10 standard snacks menu and sample bookings for demonstration testing.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="resetDemoBtn">
+          🔄 Reset Demo Data
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: REGISTERED STUDENTS
+         ============================================================ -->
+    <section id="studentsTab" class="admin-tab-pane" style="display: none;">
+      <div style="margin-bottom: 1.5rem;">
+        <h2>Registered Students</h2>
+        <p>College students enrolled in the Smart Canteen pre-booking system.</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>D.O.B</th>
+              <th>Occupation</th>
+              <th>Department</th>
+              <th>Total Bookings</th>
+              <th>Total Spent (Paid)</th>
+            </tr>
+          </thead>
+          <tbody id="adminStudentsTableBody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 5: ADMIN PROFILE MANAGEMENT
+         ============================================================ -->
+    <section id="adminProfileTab" class="admin-tab-pane" style="display: none;">
+      <div style="margin-bottom: 1.5rem;">
+        <h2>🛡️ Administrator Profile</h2>
+        <p>Manage canteen administrator personal details, designation, and profile avatar.</p>
+      </div>
+
+      <div style="max-width: 650px; background: var(--dark-surface); border: 1px solid var(--dark-border); border-radius: var(--radius-lg); padding: 2rem;">
+        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--dark-border);">
+          <img id="adminProfileDisplayPhoto" src="assets/default_snack.svg" alt="Admin Photo" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); background: #1e293b;">
+          <div>
+            <h3 id="adminProfileDisplayName" style="margin: 0; font-size: 1.3rem;">Canteen Admin Manager</h3>
+            <div style="color: var(--primary); font-weight: 600; font-size: 0.95rem; margin-top: 0.2rem;" id="adminProfileDisplayOccupation">Canteen Manager</div>
+            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;">Username: <strong id="adminProfileDisplayUsername">admin</strong></div>
+            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.1rem;">D.O.B: <strong id="adminProfileDisplayDob">1990-08-20</strong></div>
+          </div>
+        </div>
+
+        <form id="adminProfileForm">
+          <div class="form-group">
+            <label class="form-label" for="adminProfName">Admin Full Name</label>
+            <input type="text" id="adminProfName" class="form-input" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="adminProfDob">Date of Birth (D.O.B)</label>
+              <input type="date" id="adminProfDob" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adminProfOccupation">Occupation / Designation</label>
+              <input type="text" id="adminProfOccupation" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Profile Photo</label>
+            <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem;">
+              <img id="adminProfPhotoPreview" src="assets/default_snack.svg" alt="Preview" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #1e293b;">
+              <div style="flex: 1;">
+                <input type="file" id="adminProfPhotoFile" accept="image/*" class="form-input" style="padding: 0.4rem; font-size: 0.85rem;">
+              </div>
+            </div>
+            <input type="text" id="adminProfPhotoUrl" class="form-input" placeholder="Or paste image URL (https://...)">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            💾 Save Admin Profile
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       ADD / EDIT SNACK MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="snackModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="snackModalTitle">Add New Snack</h3>
+        <button class="btn-close" id="closeSnackModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="snackForm">
+          <input type="hidden" id="snackFormId">
+
+          <div class="form-group">
+            <label class="form-label" for="snackFormName">Snack Name</label>
+            <input type="text" id="snackFormName" class="form-input" placeholder="e.g. Cheese Samosa" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="snackFormCategory">Category</label>
+              <select id="snackFormCategory" class="form-select" required>
+                <option value="Hot Snacks">Hot Snacks</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Quick Bites">Quick Bites</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="snackFormPrice">Price (₹)</label>
+              <input type="number" step="0.5" min="1" id="snackFormPrice" class="form-input" placeholder="e.g. 25" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="snackFormStock">Initial Stock Quantity</label>
+              <input type="number" min="0" id="snackFormStock" class="form-input" placeholder="e.g. 50" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="snackFormAvailable">Availability</label>
+              <select id="snackFormAvailable" class="form-select">
+                <option value="1">Available (In Stock)</option>
+                <option value="0">Unavailable</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="snackFormDesc">Description</label>
+            <textarea id="snackFormDesc" class="form-textarea" rows="2" placeholder="Brief appetizing description of snack..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="snackFormImage">Image URL or Asset Path</label>
+            <input type="text" id="snackFormImage" class="form-input" placeholder="assets/samosa.svg" value="assets/default_snack.svg">
+            <div class="form-help">Pre-included assets: samosa.jpg, veg_puff.jpg, egg_puff.jpg, sandwich.svg, french_fries.svg, tea.jpg, coffee.jpg, juice.svg, milk_biscuit.png, paneer_roll.svg, masala_dosa.svg</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            💾 Save Snack Details
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ADMIN LOGIN MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-content" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🛡️ Canteen Admin Login</h3>
+      </div>
+      <div class="modal-body">
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label class="form-label" for="adminUsername">Username</label>
+            <input type="text" id="adminUsername" class="form-input" placeholder="admin" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" class="form-input" placeholder="admin123" required>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="fillAdminDemoBtn" style="width: 100%; margin-bottom: 1.25rem;">
+            ⚡ Fill Demo Admin (admin / admin123)
+          </button>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            Authenticate Admin
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DIGITAL RECEIPT MODAL (FOR ADMIN VIEW & PRINT)
+       ============================================================ -->
+  <div class="modal-overlay" id="adminReceiptModal">
+    <div class="modal-content" style="max-width: 580px;">
+      <div class="modal-header no-print">
+        <h3 class="modal-title">Digital Bill</h3>
+        <button class="btn-close" id="closeAdminReceiptModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1rem;">
+        <div class="digital-receipt-card" id="adminReceiptCard">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer no-print">
+        <button class="btn btn-primary" id="printAdminReceiptBtn">
+          🖨️ Print Bill
+        </button>
+        <button class="btn btn-secondary" id="closeAdminReceiptBtn">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 0.5rem; color: var(--text-main);">
+        ☕ <strong>Smart Canteen Admin &amp; Cash Counter</strong>
+      </p>
+      <p>
+        College Snacks Pre-Booking Management System &bull; <a href="index.html">Switch to Student Portal</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>
