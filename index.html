@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen | College Snacks Pre-Booking & Billing System</title>
+  <meta name="description" content="Smart Canteen is a college snacks pre-booking and digital billing system. Browse fresh canteen snacks, pre-book online, pay cash at the counter, and skip the queue.">
+  <meta name="keywords" content="Smart Canteen, college canteen pre-booking, snacks ordering system, campus food pre-order, digital canteen bill">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f97316">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Smart Canteen">
+  <meta property="og:title" content="Smart Canteen | College Snacks Pre-Booking & Billing System">
+  <meta property="og:description" content="Pre-book college canteen snacks online in seconds, pay cash at the counter, and pick up your food with a verified digital bill.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Smart Canteen | College Snacks Pre-Booking & Billing System">
+  <meta name="twitter:description" content="Pre-book college canteen snacks online in seconds, pay cash at the counter, and skip the queue.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/samosa.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Smart Canteen",
+      "applicationCategory": "FoodService",
+      "operatingSystem": "Web",
+      "description": "College snacks pre-booking and digital counter billing system."
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ============================================================
+       TOP HEADER & NAVIGATION
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">☕</div>
+        <div>
+          <div class="brand-title">Smart <span>Canteen</span></div>
+          <div class="brand-sub">College Snacks Pre-Booking</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#menu-section" class="nav-link active">🍽️ Snacks Menu</a>
+        <a href="#how-it-works" class="nav-link">ℹ️ How it Works</a>
+        <a href="#my-bookings-section" class="nav-link" id="navMyBookingsLink">📋 My Bookings</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Cart Button -->
+        <button class="cart-btn" id="openCartBtn" title="View Cart">
+          <span>🛒</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- User Profile / Login Area -->
+        <div id="authNavContainer">
+          <button class="btn btn-primary btn-sm" id="openLoginModalBtn">
+            👤 Student Login
+          </button>
+        </div>
+
+        <!-- Admin Portal Switch -->
+        <a href="admin.html" class="btn btn-secondary btn-sm" title="Go to Canteen Admin Portal">
+          🛡️ Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero" id="how-it-works">
+    <div class="container hero-content">
+      <div class="hero-pill">
+        ⚡ Zero Wait Time &bull; Fresh Hot Snacks &bull; Cash at Counter
+      </div>
+      <h1 class="hero-title">
+        Pre-Book Your Snacks &amp; <span>Beat the Queue!</span>
+      </h1>
+      <p class="hero-desc">
+        Select your favorite college canteen snacks, pre-book in seconds, pay cash at the counter, and pick up your hot food with a verified digital bill.
+      </p>
+
+      <!-- 4 Quick Steps -->
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Select Snacks</h4>
+            <p>Browse fresh menu items &amp; add to cart.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>Pre-Book</h4>
+            <p>Confirm booking &amp; get unique Booking ID.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Pay Cash</h4>
+            <p>Pay cash directly at the canteen counter.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <h4>Collect Food</h4>
+            <p>Show verified digital bill &amp; enjoy your meal!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MAIN CONTENT: SNACKS MENU
+       ============================================================ -->
+  <main class="container" id="menu-section">
+    <!-- Controls Bar: Search & Category Filter -->
+    <div class="controls-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="snackSearchInput" class="search-input" placeholder="Search samosa, puff, sandwich, tea, coffee...">
+      </div>
+
+      <div class="category-pills" id="categoryPills">
+        <button class="category-pill active" data-category="all">All Snacks</button>
+        <button class="category-pill" data-category="Hot Snacks">Hot Snacks</button>
+        <button class="category-pill" data-category="Bakery">Bakery</button>
+        <button class="category-pill" data-category="Beverages">Beverages</button>
+        <button class="category-pill" data-category="Quick Bites">Quick Bites</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         STUDENT PROFILE CARD
+         ============================================================ -->
+    <section id="studentProfileCardSection" style="margin-top: 2rem; display: none;">
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <div style="position: relative;">
+            <img id="profileCardImg" src="assets/default_snack.svg" alt="Student Photo" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); background: #1e293b; display: block;">
+            <span style="position: absolute; bottom: 0; right: 0; background: #22c55e; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--bg-card);"></span>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <h2 id="profileCardName" style="margin: 0; font-size: 1.4rem;">--</h2>
+              <span class="badge badge-success" id="profileCardOccupation">Student</span>
+            </div>
+            <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">
+              Roll No: <strong id="profileCardId" style="color: var(--text-main);">--</strong> &bull; Dept: <strong id="profileCardDept" style="color: var(--text-main);">--</strong>
+            </div>
+            <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;">
+              📅 Date of Birth (D.O.B): <strong id="profileCardDob" style="color: var(--primary);">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <button class="btn btn-secondary btn-sm" id="editProfileBtn">
+            ✏️ Edit Profile Details
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Snacks Grid -->
+    <div class="snacks-grid" id="snacksGrid">
+      <!-- Dynamically filled by app.js -->
+    </div>
+
+    <!-- ============================================================
+         MY BOOKINGS / ORDER HISTORY SECTION
+         ============================================================ -->
+    <section id="my-bookings-section" style="margin-top: 3rem; margin-bottom: 4rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <div>
+          <h2>📋 My Pre-Bookings &amp; Digital Bills</h2>
+          <p>Track your pre-booked snacks, cash payment status, and print receipts.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="refreshBookingsBtn">
+          🔄 Refresh Orders
+        </button>
+      </div>
+
+      <div id="bookingsListContainer">
+        <!-- Dynamically filled by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       SHOPPING CART DRAWER (SLIDE-OVER)
+       ============================================================ -->
+  <div class="cart-drawer-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-title">🛒 Canteen Cart</h3>
+        <button class="btn-close" id="closeCartBtn">&times;</button>
+      </div>
+
+      <div class="cart-body" id="cartItemsList">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-summary-line">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0.00</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>College Concession / Tax</span>
+          <span style="color: var(--success); font-weight: 600;">₹0.00 (Free)</span>
+        </div>
+        <div class="cart-summary-total">
+          <span>Total Payable</span>
+          <span class="total-amount" id="cartTotal">₹0.00</span>
+        </div>
+
+        <div class="payment-method-box" style="margin-bottom: 1rem;">
+          <div style="text-align: center; margin-bottom: 0.5rem;">
+            <div style="font-weight: 700; color: var(--primary); font-size: 0.95rem; margin-bottom: 0.25rem;">📱 Scan & Pay via UPI QR / Cash at Counter</div>
+            <img src="assets/payment_qr.png" alt="Payment QR Code" style="width: 140px; height: 140px; object-fit: contain; border-radius: 8px; border: 2px solid var(--primary); background: #ffffff; padding: 4px; margin: 0.25rem auto; display: block;">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Scan this QR to pay directly from GPay, PhonePe, Paytm, etc.</div>
+          </div>
+          <div style="font-size: 0.8rem; text-align: center; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 0.4rem;">
+            You can pay via this <strong>QR Code</strong> or <strong>Cash at Counter</strong> upon pickup.
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg" id="checkoutBtn" style="width: 100%;">
+          ⚡ Confirm Pre-Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ORDER CONFIRMATION MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="orderConfirmModal">
+    <div class="modal-content" style="text-align: center;">
+      <div class="modal-header">
+        <h3 class="modal-title">🎉 Pre-Booking Confirmed!</h3>
+        <button class="btn-close" id="closeConfirmModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">✅</div>
+        <p style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 1.25rem;">
+          Your snacks have been reserved in the kitchen queue!
+        </p>
+
+        <div style="background-color: var(--dark-card); border: 2px dashed var(--primary); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
+          <div style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px;">
+            Your Unique Booking ID
+          </div>
+          <div id="confirmedBookingId" style="font-size: 1.6rem; font-weight: 900; color: var(--primary); letter-spacing: 1px; margin: 0.35rem 0;">
+            SC-XXXXXX-XXXX
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Amount to Pay: <strong style="color: var(--white);" id="confirmedAmount">₹0.00</strong>
+          </div>
+          <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; padding: 0.4rem 0.8rem; display: inline-block;">
+            ⏳ <strong style="color: #f87171;">Pickup Window:</strong> <span id="confirmedExpiryText" style="color: #fca5a5; font-weight: 600;">Collect within 1 hour</span>
+          </div>
+        </div>
+
+        <div style="background-color: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); border-radius: var(--radius-md); padding: 0.85rem; text-align: center; font-size: 0.85rem; color: var(--warning); margin-bottom: 1.5rem;">
+          <div style="font-weight: bold; margin-bottom: 0.5rem; color: var(--primary); font-size: 0.95rem;">📱 Pay using QR Code or Cash at Counter:</div>
+          <img src="assets/payment_qr.png" alt="Payment QR Code" style="width: 140px; height: 140px; object-fit: contain; border-radius: 8px; border: 2px solid var(--primary); background: #ffffff; padding: 4px; margin: 0 auto 0.5rem auto; display: block;">
+          <div>Scan to pay via <strong>GPay, PhonePe, Paytm, or UPI</strong>, or pay cash directly at the canteen counter with your Booking ID!</div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: center;">
+          <button class="btn btn-primary" id="viewConfirmedBillBtn">
+            📄 View Digital Bill
+          </button>
+          <button class="btn btn-secondary" id="closeConfirmBtn">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DIGITAL RECEIPT / BILL MODAL (PRINTABLE)
+       ============================================================ -->
+  <div class="modal-overlay" id="receiptModal">
+    <div class="modal-content" style="max-width: 580px;">
+      <div class="modal-header no-print">
+        <h3 class="modal-title">Digital Bill Receipt</h3>
+        <button class="btn-close" id="closeReceiptModalBtn">&times;</button>
+      </div>
+
+      <div class="modal-body" style="padding: 1rem;">
+        <!-- The Printable Receipt Sheet -->
+        <div class="digital-receipt-card" id="digitalReceiptCard">
+          <div class="receipt-header">
+            <div class="receipt-college-name">CAMPUS CENTRAL CANTEEN</div>
+            <div class="receipt-canteen-title">SMART CANTEEN PRE-BOOKING SYSTEM</div>
+            <div class="receipt-sub">Autonomous College of Engineering &amp; Technology</div>
+          </div>
+
+          <div class="receipt-meta-grid">
+            <div class="receipt-meta-item">
+              <strong>Booking ID</strong>
+              <span id="receiptBookingId">SC-000000-0000</span>
+            </div>
+            <div class="receipt-meta-item text-right">
+              <strong>Booked At</strong>
+              <span id="receiptDateTime">--</span>
+            </div>
+            <div class="receipt-meta-item">
+              <strong>Student Name</strong>
+              <span id="receiptStudentName">--</span>
+            </div>
+            <div class="receipt-meta-item text-right">
+              <strong>Collect Order Within</strong>
+              <span id="receiptExpiresAt" style="color: var(--primary); font-weight: 700;">1 Hour (Pending)</span>
+            </div>
+            <div class="receipt-meta-item" style="grid-column: span 2;">
+              <strong>Student ID / Dept:</strong>
+              <span id="receiptStudentID">--</span>
+            </div>
+          </div>
+
+          <!-- Items Table -->
+          <table class="receipt-items-table">
+            <thead>
+              <tr>
+                <th>Snack Item</th>
+                <th style="text-align: center;">Qty</th>
+                <th class="text-right">Price</th>
+                <th class="text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="receiptItemsBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+
+          <!-- Total Section -->
+          <div class="receipt-total-section">
+            <div class="receipt-total-row">
+              <span>GRAND TOTAL:</span>
+              <span id="receiptGrandTotal">₹0.00</span>
+            </div>
+          </div>
+
+          <!-- Payment Verification Status -->
+          <div class="receipt-payment-status-box" id="receiptStatusBox">
+            <div class="receipt-stamp" id="receiptStampText">PAID IN CASH</div>
+            <div style="font-size: 0.8rem; margin-top: 0.2rem;" id="receiptVerifiedByText">
+              Payment Method: UPI QR / Cash at Counter &bull; Verified by Canteen Admin
+            </div>
+            <div id="receiptQrBox" style="margin-top: 0.6rem; text-align: center;">
+              <img src="assets/payment_qr.png" alt="Canteen QR Code" style="width: 100px; height: 100px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border-color); background: #ffffff; padding: 2px; margin: 0 auto; display: block;">
+              <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">Official Canteen Payment QR</div>
+            </div>
+          </div>
+
+          <!-- Barcode simulation -->
+          <div class="barcode-strip">
+            <div class="barcode-bar" style="width: 3px;"></div>
+            <div class="barcode-bar" style="width: 1px;"></div>
+            <div class="barcode-bar" style="width: 4px;"></div>
+            <div class="barcode-bar" style="width: 2px;"></div>
+            <div class="barcode-bar" style="width: 5px;"></div>
+            <div class="barcode-bar" style="width: 2px;"></div>
+            <div class="barcode-bar" style="width: 1px;"></div>
+            <div class="barcode-bar" style="width: 4px;"></div>
+            <div class="barcode-bar" style="width: 2px;"></div>
+            <div class="barcode-bar" style="width: 3px;"></div>
+            <div class="barcode-bar" style="width: 5px;"></div>
+            <div class="barcode-bar" style="width: 1px;"></div>
+            <div class="barcode-bar" style="width: 4px;"></div>
+            <div class="barcode-bar" style="width: 2px;"></div>
+            <div class="barcode-bar" style="width: 3px;"></div>
+          </div>
+
+          <div class="receipt-footer">
+            <div>Show this bill at the counter to collect your snacks.</div>
+            <div>Thank you for using Smart Canteen! Have a healthy meal.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer no-print">
+        <button class="btn btn-primary" id="printReceiptBtn">
+          🖨️ Print Digital Bill
+        </button>
+        <button class="btn btn-secondary" id="closeReceiptBtn">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STUDENT AUTH MODAL (LOGIN & REGISTRATION)
+       ============================================================ -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="authModalTitle">Student Portal Access</h3>
+        <button class="btn-close" id="closeAuthModalBtn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="tabs-nav">
+          <button class="tab-btn active" id="tabLoginBtn">Student Login</button>
+          <button class="tab-btn" id="tabRegisterBtn">New Student Register</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="studentLoginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginStudentId">Student ID (Roll Number)</label>
+            <input type="text" id="loginStudentId" class="form-input" placeholder="e.g. STU101" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <button type="button" class="btn btn-secondary btn-sm" id="fillDemoStudentBtn" style="width: 100%;">
+              ⚡ Fill Demo Credentials (STU101 / student123)
+            </button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            Login to Canteen
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="studentRegisterForm" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="regStudentId">Student ID (Roll Number)</label>
+            <input type="text" id="regStudentId" class="form-input" placeholder="e.g. STU104" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name</label>
+            <input type="text" id="regName" class="form-input" placeholder="e.g. Aditi Rao" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regDepartment">Department</label>
+            <select id="regDepartment" class="form-select" required>
+              <option value="">Select Department</option>
+              <option value="Commerce">Commerce</option>
+              <option value="Economics">Economics</option>
+              <option value="English">English</option>
+              <option value="History">History</option>
+              <option value="Management Studies">Management Studies</option>
+              <option value="Social Work">Social Work</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Actuarial Science">Actuarial Science</option>
+              <option value="Bioinformatics">Bioinformatics</option>
+              <option value="Biotechnology">Biotechnology</option>
+              <option value="Botany">Botany</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Computer Application">Computer Application</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Environmental Sciences">Environmental Sciences</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Library and Information Science">Library and Information Science</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Nutrition and Dietetics">Nutrition and Dietetics</option>
+              <option value="Physics">Physics</option>
+              <option value="Visual Communication">Visual Communication</option>
+              <option value="Zoology">Zoology</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="regDob">Date of Birth (D.O.B)</label>
+              <input type="date" id="regDob" class="form-input" value="2004-05-15" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regOccupation">Occupation</label>
+              <input type="text" id="regOccupation" class="form-input" value="Student" placeholder="e.g. Student / Intern" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Student Photo</label>
+            <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem;">
+              <img id="regPhotoPreview" src="assets/default_snack.svg" alt="Preview" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #1e293b;">
+              <div style="flex: 1;">
+                <input type="file" id="regPhotoFile" accept="image/*" class="form-input" style="padding: 0.4rem; font-size: 0.85rem;">
+              </div>
+            </div>
+            <input type="text" id="regPhotoUrl" class="form-input" placeholder="Or paste image URL (https://...)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Create Password</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Minimum 4 characters" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            Create Student Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       EDIT STUDENT PROFILE MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-content" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">✏️ Edit Student Profile</h3>
+        <button class="btn-close" id="closeEditProfileModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label class="form-label" for="editProfName">Full Name</label>
+            <input type="text" id="editProfName" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editProfDept">Department</label>
+            <select id="editProfDept" class="form-select" required>
+              <option value="">Select Department</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="editProfDob">Date of Birth (D.O.B)</label>
+              <input type="date" id="editProfDob" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editProfOccupation">Occupation</label>
+              <input type="text" id="editProfOccupation" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Student Photo</label>
+            <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem;">
+              <img id="editProfPhotoPreview" src="assets/default_snack.svg" alt="Preview" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #1e293b;">
+              <div style="flex: 1;">
+                <input type="file" id="editProfPhotoFile" accept="image/*" class="form-input" style="padding: 0.4rem; font-size: 0.85rem;">
+              </div>
+            </div>
+            <input type="text" id="editProfPhotoUrl" class="form-input" placeholder="Or paste image URL (https://...)">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            💾 Save Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TOAST NOTIFICATION CONTAINER
+       ============================================================ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-bottom: 0.5rem; color: var(--text-main);">
+        ☕ <strong>Smart Canteen</strong> &bull; College Snacks Pre-Booking &amp; Billing System
+      </p>
+      <p>
+        Cash at Counter Billing &bull; Reduce Queue Time &bull; <a href="admin.html">Switch to Canteen Admin Portal</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
